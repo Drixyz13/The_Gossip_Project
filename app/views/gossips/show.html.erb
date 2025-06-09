@@ -1,0 +1,45 @@
+<h1><%= @gossip.title %></h1>
+
+<p><%= @gossip.content %></p>
+
+<p>Écrit par <%= link_to @gossip.user.first_name, user_path(@gossip.user) %></p>
+
+<p>
+  <small>Créé le <%= @gossip.created_at.strftime("%d/%m/%Y à %H:%M") %></small>
+</p>
+
+<% if @gossip.tags.any? %>
+  <p><strong>Tags :</strong>
+    <% @gossip.tags.each do |tag| %>
+      <span class="badge bg-info text-dark"><%= tag.title %></span>
+    <% end %>
+  </p>
+<% else %>
+  <p><em>Aucun tag associé.</em></p>
+<% end %>
+
+<%= link_to "⬅️ Retour à l'accueil", root_path, class: "btn btn-secondary mt-3" %>
+
+<hr>
+<h4>Commentaires :</h4>
+
+<% if @gossip.comments.any? %>
+  <% @gossip.comments.each do |comment| %>
+    <div class="mb-2 p-2 border rounded">
+      <p><%= comment.content %></p>
+      <small>Par <%= comment.user.first_name %>, le <%= comment.created_at.strftime("%d/%m/%Y à %H:%M") %></small>
+    </div>
+  <% end %>
+<% else %>
+  <p><em>Aucun commentaire pour l’instant.</em></p>
+<% end %>
+
+<h5>Ajouter un commentaire :</h5>
+
+<%= form_with model: Comment.new, url: comments_path, method: :post do |f| %>
+  <%= hidden_field_tag :gossip_id, @gossip.id %>
+  <div class="mb-2">
+    <%= f.text_area :content, placeholder: "Ton commentaire ici", class: "form-control" %>
+  </div>
+  <%= f.submit "Publier", class: "btn btn-primary" %>
+<% end %>
