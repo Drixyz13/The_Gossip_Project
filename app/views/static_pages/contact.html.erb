@@ -1,2 +1,38 @@
-<h1>StaticPages#contact</h1>
-<p>Find me in app/views/static_pages/contact.html.erb</p>
+<div class="contact-container">
+  <h1 class="animated-title">📬 Contacte-nous</h1>
+  <p class="contact-info">
+    Tu peux nous écrire à cette superbe adresse :  
+    <strong><a href="mailto:team@gossipproject.com">team@gossipproject.com</a></strong>
+  </p>
+</div>
+
+<style>
+  .contact-container {
+    text-align: center;
+    margin-top: 50px;
+  }
+
+  .animated-title {
+    font-size: 2.5rem;
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .animated-title:hover {
+    transform: scale(1.1) rotate(-1deg);
+  }
+
+  .contact-info {
+    font-size: 1.3rem;
+    margin-top: 20px;
+  }
+
+  a {
+    color: #007bff;
+    text-decoration: none;
+    transition: color 0.2s ease-in-out;
+  }
+
+  a:hover {
+    color: #ff6600;
+  }
+</style>

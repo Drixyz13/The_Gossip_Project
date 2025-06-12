@@ -32,14 +32,16 @@ puts "👤 Création des utilisateurs..."
     description: Faker::Lorem.sentence,
     email: Faker::Internet.email,
     age: rand(18..65),
-    city: City.all.sample
+    city: City.all.sample,
+     password: pwd,
+    password_confirmation: pwd
   )
 end
 puts "📝 Création des gossips..."
 20.times do
-  Gossip.create!(
-    title: Faker::Book.title,
-    content: Faker::Quote.famous_last_words,
+    Gossip.create!(
+    title: Faker::Book.title.truncate(14, omission: ''),
+    content: Faker::Lorem.paragraph,
     user: User.all.sample
   )
 end
@@ -87,5 +89,19 @@ puts "❤️ Création des likes..."
   Like.create!(
     user: user,
     likeable: likeable
+    
   )
 end
+puts "👤 Création des utilisateurs..."
+
+User.create!(
+  first_name: "anonymous",
+  last_name: "bot",
+  email: "anon@gossip.com",
+  age: 99,
+  city: City.all.sample,
+  password: "foobar",               # <- mot de passe en clair
+  password_confirmation: "foobar"   # <- confirmation si jamais tu as une validation
+)
+
+puts "✅ Utilisateur créé avec succès"

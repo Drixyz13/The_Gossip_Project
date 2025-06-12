@@ -1,0 +1,32 @@
+<div class="container mt-5">
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h2 class="mb-4 text-center text-primary">Créer un nouveau potin 💬</h2>
+      
+      <% if @gossip && @gossip.errors.any? %>
+  <div class="alert alert-danger">
+    <h5>Erreur(s) :</h5>
+    <ul>
+      <% @gossip.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with model: @gossip, local: true, data: { turbo: false } do |form| %>
+  <div class="mb-3">
+    <%= form.label :title %>
+    <%= form.text_field :title, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :content %>
+    <%= form.text_area :content, class: "form-control" %>
+  </div>
+
+  <%= form.submit "Valider ✅", class: "btn btn-success" %>
+<% end %>
+    </div>
+  </div>
+</div>

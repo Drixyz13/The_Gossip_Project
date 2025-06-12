@@ -1,0 +1,48 @@
+<div class="container mt-5 text-center home-container">
+  <h1 class="display-4 animated-home-title">Bienvenue sur The Gossip Project 👋</h1>
+  <p class="lead">Entre ton prénom pour accéder à ton espace :</p>
+
+  <%= form_with url: '', method: :get, local: true, html: { onsubmit: "window.location.href='/personal_welcome/' + this.elements['name'].value; return false;" } do %>
+    <div class="form-group w-25 mx-auto">
+      <%= label_tag :name, "Ton prénom :" %>
+      <%= text_field_tag :name, nil, placeholder: "Ex: Matt", class: "form-control text-center" %>
+    </div>
+    <%= submit_tag "C’est parti ! 🚀", class: "btn btn-success mt-3 animated-btn" %>
+  <% end %>
+</div>
+
+<style>
+  .home-container {
+    animation: fadeIn 1s ease-in-out;
+  }
+
+  .animated-home-title {
+    transition: transform 0.4s ease-in-out, color 0.4s;
+  }
+
+  .animated-home-title:hover {
+    transform: scale(1.05) rotate(-1deg);
+    color: #ff6600;
+  }
+
+  .animated-btn {
+    font-size: 1.2rem;
+    padding: 10px 25px;
+    transition: transform 0.2s ease-in-out;
+  }
+
+  .animated-btn:hover {
+    transform: scale(1.05) translateY(-2px);
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>

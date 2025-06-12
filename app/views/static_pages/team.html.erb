@@ -1,2 +1,59 @@
-<h1>StaticPages#team</h1>
-<p>Find me in app/views/static_pages/team.html.erb</p>
+<div class="container mt-5 text-center">
+  <h1 class="mb-5">L'équipe The Gossip Project</h1>
+
+  <div class="row justify-content-center">
+    <div class="col-md-5 mb-4 team-card">
+      <h3>Matt</h3>
+      <p>Développeur full-stack ultra motivé 💡💻</p>
+    </div>
+
+    <div class="col-md-5 mb-4 team-card">
+      <h3>ChatGPT</h3>
+      <p>Ton binôme : assistant pédagogique expert en Rails 🧑‍🏫🚀</p>
+    </div>
+  </div>
+</div>
+
+<style>
+.team-card {
+  background: #f8f9fa;
+  border: 3px solid #dee2e6;
+  border-radius: 24px;
+  transition: 
+    border-color 0.3s, 
+    box-shadow 0.3s, 
+    transform 0.2s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  cursor: pointer;
+  padding: 2rem 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.team-card:hover {
+  border-color: #007bff;
+  box-shadow: 0 8px 24px rgba(0,123,255,0.15);
+  transform: translateY(-8px) scale(1.03);
+  background: linear-gradient(105deg, #e3f0ff 0%, #fff 100%);
+}
+
+.team-card h3 {
+  font-weight: bold;
+  margin-bottom: 0.8em;
+  transition: color 0.3s;
+}
+
+.team-card:hover h3 {
+  color: #007bff;
+}
+
+.team-card p {
+  font-size: 1.15em;
+  transition: color 0.3s;
+}
+
+.team-card:hover p {
+  color: #333;
+  letter-spacing: 0.03em;
+}
+</style>

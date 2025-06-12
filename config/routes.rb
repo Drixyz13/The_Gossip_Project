@@ -1,30 +1,24 @@
 Rails.application.routes.draw do
-  get "comments/create"
-  get "gossips/index"
-  get "gossips/show"
-  get "user/show"
-  # Routes simples vers les pages
+get "/login", to: "sessions#new", as: "login"
+post "/login", to: "sessions#create"
+delete "/logout", to: "sessions#destroy", as: "logout"
+  # Page d'accueil
+  root to: 'home#index'
+
+  # Pages statiques
   get "team", to: "static_pages#team"
   get "contact", to: "static_pages#contact"
 
-  # Route dynamique avec params
+  # Pages de bienvenue
+  get '/welcome', to: 'welcome#index'
+  get '/personal_welcome/:name', to: 'welcome#show', as: 'personal_welcome'
+
+  # Ressources RESTful
   
-  get 'users/:id', to: 'users#show', as: 'user'
-
-
-  # Santé du système
-  get "up" => "rails/health#show", as: :rails_health_check
-
-  root 'gossips#index'
-
+  resources :gossips
+  resources :users, only: [:show, :new, :create]
   resources :comments, only: [:create]
 
-  resources :gossips, only: [:index, :show]
- # ➡️ Cela génère automatiquement :
-
-#GET /gossips/:id → gossips#show
-
-#Et te donne le helper gossip_path(gossip)
-
-
+  # Vérification de santé (monitoring)
+  get "up", to: "rails/health#show", as: :rails_health_check
 end

@@ -34,12 +34,25 @@
   <p><em>Aucun commentaire pour l’instant.</em></p>
 <% end %>
 
-<h5>Ajouter un commentaire :</h5>
+<% if current_user %>
+  <h5>Ajouter un commentaire :</h5>
+  <%= form_with model: Comment.new, url: comments_path, method: :post do |f| %>
+    <%= hidden_field_tag :gossip_id, @gossip.id %>
+    <div class="mb-2">
+      <%= f.text_area :content, placeholder: "Ton commentaire ici", class: "form-control" %>
+    </div>
+    <%= f.submit "Publier", class: "btn btn-primary" %>
+  <% end %>
+<% else %>
+  <p class="text-muted"><em>Tu dois être connecté pour commenter.</em></p>
+  <%= link_to "Se connecter", login_path, class: "btn btn-outline-primary btn-sm" %>
+<% end %>
 
-<%= form_with model: Comment.new, url: comments_path, method: :post do |f| %>
-  <%= hidden_field_tag :gossip_id, @gossip.id %>
-  <div class="mb-2">
-    <%= f.text_area :content, placeholder: "Ton commentaire ici", class: "form-control" %>
-  </div>
-  <%= f.submit "Publier", class: "btn btn-primary" %>
+<% if current_user == @gossip.user %>
+  <hr>
+  <%= link_to "Modifier ce potin", edit_gossip_path(@gossip), class: "btn btn-warning" %>
+
+  <%= form_with url: gossip_path(@gossip), method: :delete, local: true, data: { confirm: "Es-tu sûr(e) ?" } do %>
+    <%= submit_tag "Supprimer ce potin", class: "btn btn-danger mt-3" %>
+  <% end %>
 <% end %>

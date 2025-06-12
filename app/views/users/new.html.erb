@@ -1,0 +1,34 @@
+<%= form_with model: @user, local:true do |form| %>
+<div class="mb-3">
+<%= form.label :email%>
+<%= form.email_field :email, class: "form-control" %>
+</div>
+
+<div class="mb-3">
+  <%= form.label :city_id, "Ville" %>
+  <%= form.collection_select :city_id, City.all, :id, :name, { prompt: "Choisis une ville" }, class: "form-control" %>
+</div>
+
+<div class="mb-3">
+<%= form.label :password %>
+<%= form.password_field :password, class: "form-control" %>
+</div>
+
+<div class="mb-3">
+<%= form.label :password_confirmation%>
+<%= form.password_field :password_confirmation, class: "form-control" %>
+</div>
+
+<%= form.submit "S'inscrire", class: "btn btn-primary" %>
+<% end %>
+
+<% if @user.errors.any? %>
+  <div class="alert alert-danger">
+    <h5>Erreur(s) :</h5>
+    <ul>
+      <% @user.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
